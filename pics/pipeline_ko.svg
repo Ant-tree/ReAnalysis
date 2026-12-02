@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #5b6b7d; stroke-width: 1.4; rx: 8; }
+      .input { fill: #eef4fb; stroke: #3d7cc9; }
+      .analysis { fill: #f2eefb; stroke: #7e57c2; }
+      .patch { fill: #eef8ef; stroke: #43a047; }
+      .build { fill: #fff6e8; stroke: #e0883a; }
+      .device { fill: #fdeeee; stroke: #d9534f; }
+      .title { font-weight: bold; font-size: 14px; fill: #222; }
+      .note { fill: #555; font-size: 12px; }
+      .lane { fill: #fafafa; stroke: #dddddd; stroke-dasharray: 4 3; rx: 10; }
+      .lane-label { font-weight: bold; fill: #777; font-size: 12px; }
+      .line { stroke: #555; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+
+  <rect class="lane" x="12" y="12" width="956" height="120"/>
+  <text class="lane-label" x="26" y="32">분석</text>
+  <rect class="lane" x="12" y="146" width="956" height="150"/>
+  <text class="lane-label" x="26" y="166">패치 작성과 컴파일</text>
+  <rect class="lane" x="12" y="310" width="956" height="238"/>
+  <text class="lane-label" x="26" y="330">재패키징과 설치</text>
+
+  <rect class="box input" x="40" y="48" width="150" height="64"/>
+  <text class="title" x="115" y="74" text-anchor="middle">APK / AAB</text>
+  <text class="note" x="115" y="94" text-anchor="middle">classes*.dex 추출</text>
+
+  <rect class="box analysis" x="250" y="48" width="200" height="64"/>
+  <text class="title" x="350" y="74" text-anchor="middle">jadx 디컴파일</text>
+  <text class="note" x="350" y="94" text-anchor="middle">dex별 클래스 트리, 코드, 검색</text>
+
+  <rect class="box analysis" x="510" y="48" width="200" height="64"/>
+  <text class="title" x="610" y="74" text-anchor="middle">dex2jar</text>
+  <text class="note" x="610" y="94" text-anchor="middle">dex를 jar로 변환</text>
+
+  <rect class="box analysis" x="770" y="48" width="180" height="64"/>
+  <text class="title" x="860" y="74" text-anchor="middle">컴파일용 클래스패스</text>
+  <text class="note" x="860" y="94" text-anchor="middle">대상 클래스 접근 제어 해제</text>
+
+  <path class="line" d="M190,80 L250,80"/>
+  <path class="line" d="M450,80 L510,80"/>
+  <path class="line" d="M710,80 L770,80"/>
+
+  <rect class="box patch" x="40" y="186" width="230" height="88"/>
+  <text class="title" x="155" y="212" text-anchor="middle">패치 템플릿</text>
+  <text class="note" x="155" y="232" text-anchor="middle">@Patch 클래스가 대상 클래스를 상속</text>
+  <text class="note" x="155" y="250" text-anchor="middle">교체할 메서드는 디컴파일 코드로 채움</text>
+
+  <rect class="box patch" x="330" y="186" width="200" height="88"/>
+  <text class="title" x="430" y="212" text-anchor="middle">Java 편집</text>
+  <text class="note" x="430" y="232" text-anchor="middle">@Replace / @Add / @Shadow</text>
+  <text class="note" x="430" y="250" text-anchor="middle">새 클래스는 @TargetDex</text>
+
+  <rect class="box patch" x="590" y="186" width="200" height="88"/>
+  <text class="title" x="690" y="212" text-anchor="middle">컴파일</text>
+  <text class="note" x="690" y="232" text-anchor="middle">javac (없으면 ECJ), Java 8</text>
+  <text class="note" x="690" y="250" text-anchor="middle">android.jar + 람다 스텁</text>
+
+  <path class="line" d="M350,112 C350,150 155,150 155,186"/>
+  <path class="line" d="M270,230 L330,230"/>
+  <path class="line" d="M530,230 L590,230"/>
+  <path class="line" d="M860,112 C860,160 740,160 720,186"/>
+
+  <rect class="box build" x="40" y="350" width="200" height="80"/>
+  <text class="title" x="140" y="376" text-anchor="middle">ASM 병합</text>
+  <text class="note" x="140" y="396" text-anchor="middle">원본 클래스에 메서드/필드 반영</text>
+  <text class="note" x="140" y="414" text-anchor="middle">super 호출, 별칭 이름 복원</text>
+
+  <rect class="box build" x="290" y="350" width="210" height="80"/>
+  <text class="title" x="395" y="376" text-anchor="middle">D8 (jar를 dex로)</text>
+  <text class="note" x="395" y="396" text-anchor="middle">패치한 클래스 + 보존한 원본 dex</text>
+  <text class="note" x="395" y="414" text-anchor="middle">64K 초과 시 새 dex 추가</text>
+
+  <rect class="box build" x="550" y="350" width="180" height="80"/>
+  <text class="title" x="640" y="376" text-anchor="middle">zip4j 갱신</text>
+  <text class="note" x="640" y="396" text-anchor="middle">원본 복사본의 dex 교체</text>
+  <text class="note" x="640" y="414" text-anchor="middle">기존 v1 서명 파일 제거</text>
+
+  <rect class="box build" x="780" y="350" width="170" height="80"/>
+  <text class="title" x="865" y="376" text-anchor="middle">정렬과 서명</text>
+  <text class="note" x="865" y="396" text-anchor="middle">APK: zipalign, v1~v3</text>
+  <text class="note" x="865" y="414" text-anchor="middle">AAB: v1 (JAR 서명)</text>
+
+  <path class="line" d="M690,274 C690,320 140,310 140,350"/>
+  <path class="line" d="M240,390 L290,390"/>
+  <path class="line" d="M500,390 L550,390"/>
+  <path class="line" d="M730,390 L780,390"/>
+
+  <rect class="box device" x="330" y="462" width="250" height="68"/>
+  <text class="title" x="455" y="488" text-anchor="middle">APK 설치</text>
+  <text class="note" x="455" y="508" text-anchor="middle">adb install -r</text>
+
+  <rect class="box device" x="640" y="462" width="310" height="68"/>
+  <text class="title" x="795" y="488" text-anchor="middle">AAB 설치</text>
+  <text class="note" x="795" y="508" text-anchor="middle">bundletool build-apks (연결된 디바이스) + install-apks</text>
+
+  <path class="line" d="M840,430 C840,450 520,445 470,462"/>
+  <path class="line" d="M880,430 L860,462"/>
+</svg>

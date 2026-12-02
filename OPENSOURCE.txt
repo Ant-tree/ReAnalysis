@@ -1,0 +1,87 @@
+ReAnalysis에 포함된 오픈소스 목록
+(라이선스 정보는 배포 전에 법무 검토로 다시 확인해야 합니다.)
+
+[AntAPKObfuscator에서 가져온 구성 요소]
+
+Library: dex2jar
+Version: Customized based on 2.4 (src/vendor/java/com/googlecode)
+License: Apache License 2.0
+
+Library: ASM core
+Version: 9.1, customized (src/vendor/java/org/objectweb/asm)
+License: 3-Clause BSD License
+
+Library: net.lingala.zip4j
+Version: 2.11.5 (src/vendor/java/net/lingala/zip4j)
+License: Apache License 2.0
+
+Library: asm-analysis, asm-commons, asm-tree, asm-util
+Version: 9.1
+License: 3-Clause BSD License
+
+Library: r8 (D8)
+Version: 8.1.56
+License: 3-Clause BSD License
+
+Library: apksig (apksigner.jar)
+License: Apache License 2.0
+
+Library: zipalign-java
+Version: 1.2.2
+License: MIT License
+
+[Maven 의존성]
+
+Library: jadx (jadx-core, jadx-dex-input)
+Version: 1.5.6
+License: Apache License 2.0
+
+Library: smali / baksmali / dexlib2 (jadx 의존성)
+Version: 3.0.9
+License: 3-Clause BSD License
+
+Library: RSyntaxTextArea
+Version: 3.6.0
+License: 3-Clause BSD License
+
+Library: FlatLaf
+Version: 3.6
+License: Apache License 2.0
+
+Library: Eclipse Compiler for Java (ECJ)
+Version: 3.33.0
+License: Eclipse Public License 2.0
+
+Library: bundletool
+Version: 1.18.1
+License: Apache License 2.0
+
+Library: aapt2-proto
+Version: 7.3.0-alpha07-8248216
+License: Apache License 2.0
+
+Library: Gson
+Version: 2.11.0
+License: Apache License 2.0
+
+Library: Guava
+Version: 33.3.1-jre
+License: Apache License 2.0
+
+Library: protobuf-java
+Version: 3.22.3
+License: 3-Clause BSD License
+
+Library: Kotlin standard library
+Version: 2.0.21
+License: Apache License 2.0
+
+Library: SLF4J (slf4j-api, slf4j-simple)
+Version: 2.0.16
+License: MIT License
+
+[Android SDK 구성 요소]
+
+File: platforms/android.jar (API 35)
+File: platforms/core-lambda-stubs.jar (build-tools 37.0.0)
+License: Android Software Development Kit License Agreement / Apache License 2.0
