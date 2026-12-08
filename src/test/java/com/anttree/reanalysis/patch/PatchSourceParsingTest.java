@@ -58,6 +58,23 @@ class PatchSourceParsingTest {
     }
 
     @Test
+    void removesThrowableFromNestedMethodDeclarations() {
+        String body = "    new Thread(new Runnable() {\n"
+                + "        public void run() throws Throwable {\n"
+                + "            work();\n"
+                + "        }\n"
+                + "    });\n"
+                + "    listener = new OnClickListener() {\n"
+                + "        public void onClick(DialogInterface d, int i) throws java.lang.Throwable {\n"
+                + "        }\n"
+                + "    };";
+        String cleaned = PatchTemplateGenerator.withoutNestedThrowable(body);
+        assertTrue(!cleaned.contains("Throwable"));
+        assertTrue(cleaned.contains("public void run() {"));
+        assertTrue(cleaned.contains("public void onClick(DialogInterface d, int i) {"));
+    }
+
+    @Test
     void namesNestedTypesOnlyWhenOuterClassExists() {
         JavaTypeNames names = new JavaTypeNames(name -> name.equals("com/a/Outer") || name.equals("j3"));
         assertEquals("com.a.Outer.Inner", names.sourceName("com/a/Outer$Inner"));

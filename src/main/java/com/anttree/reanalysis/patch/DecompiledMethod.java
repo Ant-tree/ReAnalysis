@@ -1,5 +1,7 @@
 package com.anttree.reanalysis.patch;
 
+import com.anttree.reanalysis.common.JavaSourceScanner;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -21,16 +23,20 @@ public final class DecompiledMethod {
         this.body = body;
     }
 
+    /**
+     * 메서드 하나를 온전히 담은 코드만 받아들인다. 중괄호 짝이 맞지 않거나 본문 뒤에 다른 코드가 붙어 있으면 비어 있다.
+     */
     public static Optional<DecompiledMethod> parse(String code) {
         String text = stripLeadingDecorations(normalizeIndent(code).trim());
-        int parametersStart = text.indexOf('(');
+        JavaSourceScanner scanner = new JavaSourceScanner(text);
+        int parametersStart = scanner.indexOf('(', 0);
         if (parametersStart < 0) {
             return Optional.empty();
         }
-        int parametersEnd = matchingParenthesis(text, parametersStart);
-        int bodyStart = parametersEnd < 0 ? -1 : text.indexOf('{', parametersEnd);
-        int bodyEnd = text.lastIndexOf('}');
-        if (bodyStart < 0 || bodyEnd <= bodyStart) {
+        int parametersEnd = scanner.matching(parametersStart);
+        int bodyStart = parametersEnd < 0 ? -1 : scanner.indexOf('{', parametersEnd);
+        int bodyEnd = bodyStart < 0 ? -1 : scanner.matching(bodyStart);
+        if (bodyEnd < 0 || !text.substring(bodyEnd + 1).isBlank()) {
             return Optional.empty();
         }
         String declaration = removeModifiers(text.substring(0, bodyStart).trim());
@@ -75,30 +81,10 @@ public final class DecompiledMethod {
         }
         String rest = text.substring(index);
         if (rest.startsWith("(")) {
-            int end = matchingParenthesis(rest, 0);
+            int end = new JavaSourceScanner(rest).matching(0);
             return end < 0 ? "" : rest.substring(end + 1);
         }
         return rest;
-    }
-
-    private static int matchingParenthesis(String text, int openIndex) {
-        int depth = 0;
-        boolean inString = false;
-        for (int i = openIndex; i < text.length(); i++) {
-            char current = text.charAt(i);
-            if (current == '"' && (i == 0 || text.charAt(i - 1) != '\\')) {
-                inString = !inString;
-            }
-            if (inString) {
-                continue;
-            }
-            if (current == '(') {
-                depth++;
-            } else if (current == ')' && --depth == 0) {
-                return i;
-            }
-        }
-        return -1;
     }
 
     private static String removeModifiers(String declaration) {

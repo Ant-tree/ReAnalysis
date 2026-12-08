@@ -81,13 +81,18 @@ public final class Decompiler implements Closeable {
      * 디컴파일한 메서드 코드. 클래스가 아직 디컴파일되지 않았으면 먼저 디컴파일한다.
      */
     public Optional<String> methodCode(MemberEntry member) {
-        member.owner().codeOwner().decompile();
+        JavaClass owner = member.owner().codeOwner();
+        owner.decompile();
         JavaMethod method = member.owner().javaClass().searchMethodByShortId(member.shortId());
         if (method == null) {
             return Optional.empty();
         }
+        Optional<String> extracted = MethodSource.extract(owner.getCode(), method.getDefPos(), member.name());
+        if (extracted.isPresent()) {
+            return extracted;
+        }
         String code = method.getCodeStr();
-        return code == null || code.isBlank() ? Optional.empty() : Optional.of(code);
+        return MethodSource.isComplete(code, member.name()) ? Optional.of(code) : Optional.empty();
     }
 
     /**

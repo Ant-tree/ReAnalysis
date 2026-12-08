@@ -27,10 +27,10 @@ Build a fat jar that contains every dependency.
 ./gradlew jar
 ```
 
-The output is `build/libs/ReAnalysis-1.0.0.jar`.
+The output is `build/libs/ReAnalysis-1.1.0.jar`.
 
 ```bash
-java -jar build/libs/ReAnalysis-1.0.0.jar
+java -jar build/libs/ReAnalysis-1.1.0.jar
 ```
 
 Pass an APK/AAB path as an argument to open it on startup. During development you can run it directly with Gradle.

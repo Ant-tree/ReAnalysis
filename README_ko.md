@@ -27,10 +27,10 @@ APK/AAB를 분석(리버싱)하고, Java로 작성한 코드로 앱의 메서드
 ./gradlew jar
 ```
 
-결과물은 `build/libs/ReAnalysis-1.0.0.jar`입니다.
+결과물은 `build/libs/ReAnalysis-1.1.0.jar`입니다.
 
 ```bash
-java -jar build/libs/ReAnalysis-1.0.0.jar
+java -jar build/libs/ReAnalysis-1.1.0.jar
 ```
 
 APK/AAB 경로를 인자로 주면 시작하면서 엽니다. 개발 중에는 Gradle로 바로 실행할 수 있습니다.

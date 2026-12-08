@@ -35,6 +35,7 @@ public final class PatchTemplateGenerator {
 
     private static final String INDENT = "    ";
     private static final String OBJECT = "java/lang/Object";
+    private static final Pattern NESTED_THROWABLE = Pattern.compile("\\)\\s*throws\\s+(?:java\\.lang\\.)?Throwable\\s*\\{");
     private static final Pattern CLASS_DECLARATION = Pattern.compile("\\bclass\\s+([\\w$]+)");
     private static final Set<String> API_NAMES = Set.of(
             PatchApi.PATCH, PatchApi.REPLACE, PatchApi.ADD, PatchApi.SHADOW, PatchApi.TARGET_DEX
@@ -140,7 +141,8 @@ public final class PatchTemplateGenerator {
                 .flatMap(DecompiledMethod::parse)
                 .map(method -> methodReplacement(
                         extendsTarget ? withoutPrivate(method.declaration()) : method.declaration(),
-                        method.body().replaceAll(qualifiedThis, Matcher.quoteReplacement(patchSimpleName + ".this"))
+                        withoutNestedThrowable(method.body())
+                                .replaceAll(qualifiedThis, Matcher.quoteReplacement(patchSimpleName + ".this"))
                 ))
                 .orElseGet(() -> methodReplacement(
                         extendsTarget ? withoutPrivate(signatureOf(member)) : signatureOf(member),
@@ -417,6 +419,15 @@ public final class PatchTemplateGenerator {
         return INDENT + "@Replace\n"
                 + INDENT + modifiers(member) + typeNames.sourceName(type) + " " + member.name()
                 + " = " + defaultValueOf(type) + "; // " + Messages.get("patchtemplategenerator.field.newvalue") + "\n";
+    }
+
+    /**
+     * 본문 안의 익명 클래스, 지역 클래스 메서드에서 jadx가 붙인 "throws Throwable"을 지운다.
+     * 이 메서드들은 인터페이스나 상위 클래스 메서드를 재정의하므로 더 넓은 예외를 선언하면 컴파일되지 않고,
+     * 재정의 메서드는 예외 선언을 줄여도 된다.
+     */
+    static String withoutNestedThrowable(String body) {
+        return NESTED_THROWABLE.matcher(body).replaceAll(") {");
     }
 
     private static String methodReplacement(String declaration, String body) {
